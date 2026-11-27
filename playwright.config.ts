@@ -3,6 +3,8 @@ import dotenv from "dotenv";
 import path from "path";
 // import { config } from "./config/config";
 
+dotenv.config();
+
 dotenv.config({ path: path.resolve(__dirname, ".env") });
 
 /**

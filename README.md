@@ -73,10 +73,10 @@ npx playwright show-report
 Add Playwright spec files to `e2e/`. For example:
 
 ```ts
-import { expect, test } from '@playwright/test';
+import { expect, test } from "@playwright/test";
 
-test('homepage loads', async ({ page }) => {
-  await page.goto('https://example.com');
+test("homepage loads", async ({ page }) => {
+  await page.goto("https://example.com");
   await expect(page).toHaveTitle(/Example/);
 });
 ```

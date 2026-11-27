@@ -1,7 +1,10 @@
 import { test, expect } from "@playwright/test";
+import logger from "../helpers/logger";
+import screenshotHelper from "../helpers/screenshotHelper";
 
 test.describe("checkbox function test", () => {
   test.beforeEach("check function works", async ({ page }) => {
+    logger.info("Message for checking the logs inside launching URL");
     await page.goto("https://www.testing.ledsak.ai/");
     const closeWindow = page.getByRole("button", { name: "Close video" });
 
@@ -9,6 +12,7 @@ test.describe("checkbox function test", () => {
       await closeWindow.click();
     }
 
+    // screenshotHelper.screenshotPage(page, "/screenshot",fullpag);
     const loginButton = page.getByRole("link", { name: "Login" });
 
     if (await loginButton.isVisible()) {
@@ -47,5 +51,7 @@ test.describe("checkbox function test", () => {
     for (let checkedAll of await allCheckBox.all()) {
       await checkedAll.click({ delay: 200 });
     }
+
+    await screenshotHelper.screenshotPage(page, "fullpage");
   });
 });
