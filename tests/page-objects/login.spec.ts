@@ -8,7 +8,7 @@ test("Test login spec", async ({ page }) => {
   }
 
   const homepage = new Homepage(page);
-  const appUrl = process.env.APP_URL;
+  const appUrl = process.env.APP_url;
   if (!appUrl) {
     throw new Error("Missing required environment variable: APP_URL");
   }

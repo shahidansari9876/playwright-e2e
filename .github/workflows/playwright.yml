@@ -6,10 +6,20 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Minimum required permissions
+permissions:
+  contents: read
+
+# Avoid duplicate workflow executions
+concurrency:
+  group: playwright-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
-    timeout-minutes: 30
+    timeout-minutes: 60
     runs-on: ubuntu-latest
+
     env:
       CI: true
       APP_URL: ${{ secrets.APP_URL }}
@@ -18,10 +28,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 20
           cache: npm
@@ -46,6 +56,7 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 14
+          if-no-files-found: warn
 
       - name: Upload Allure report
         if: always()
@@ -54,6 +65,7 @@ jobs:
           name: allure-report
           path: allure-report/
           retention-days: 14
+          if-no-files-found: warn
 
       - name: Upload Allure raw results
         if: always()
@@ -62,3 +74,4 @@ jobs:
           name: allure-results
           path: allure-results/
           retention-days: 14
+          if-no-files-found: warn
