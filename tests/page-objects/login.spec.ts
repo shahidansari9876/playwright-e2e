@@ -1,18 +1,18 @@
-import { test, expect } from "@playwright/test";
+import { test } from "@playwright/test";
 import Homepage from "./HomePage";
 
-test("Test login spec", async ({ page }, testInfo) => {
-  const envConfig = testInfo.project.use as any;
+test("Test login spec", async ({ page }) => {
   const username = process.env.USERNAME_LED;
   if (!username) {
     throw new Error("Missing required environment variable: USERNAME_LED");
   }
 
-  const otp = process.env.OTP;
-  console.log(otp);
-
   const homepage = new Homepage(page);
-  await page.goto("https://testing.ledsak.ai");
+  const appUrl = process.env.APP_URL;
+  if (!appUrl) {
+    throw new Error("Missing required environment variable: APP_URL");
+  }
+  await page.goto(appUrl);
 
   await homepage.loginCheck(username);
 });

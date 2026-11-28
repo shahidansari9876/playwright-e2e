@@ -36,13 +36,22 @@ End-to-end test suite built with [Playwright](https://playwright.dev/). Tests ar
    npx playwright install-deps
    ```
 
-4. Create a local environment file when your tests need environment-specific values.
+4. Create a local environment file with the values required by the login test.
 
    ```bash
    cp .env.example .env
    ```
 
-   `.env` is ignored by Git. The current example tests do not require environment variables.
+   `.env` is ignored by Git. Keep real credentials out of the repository.
+
+   Required variables:
+
+   - `APP_URL`: application URL under test.
+   - `USERNAME_LED`: login email/user used by the login test.
+   - `OTP`: reserved for tests that need an OTP; do not print it in test logs.
+
+   `playwright.config.ts` loads `.env` automatically, and CI supplies the same
+   values through GitHub Actions secrets.
 
 ## Run tests
 
@@ -67,6 +76,34 @@ After a test run, open the generated report with:
 ```bash
 npx playwright show-report
 ```
+
+## Generate and view the Allure report
+
+Allure result files are written to `allure-results` by the configured
+`allure-playwright` reporter.
+
+```bash
+npm test                         # run tests locally
+npm run allure:generate         # build allure-report/
+npm run allure:open              # open the generated report
+```
+
+For a single command, use `npm run test:report`. For a temporary local server,
+use `npm run allure:serve`.
+
+## CI and environment configuration
+
+The workflow in `.github/workflows/playwright.yml` runs on pushes to `main` or
+`master`, pull requests, and manual dispatches. Before running it, add these
+repository secrets in GitHub under **Settings → Secrets and variables →
+Actions**:
+
+- `APP_URL`
+- `USERNAME_LED`
+- `OTP` (only if a test needs it)
+
+The workflow uploads `playwright-report`, `allure-report`, and the raw
+`allure-results` as downloadable artifacts, even when tests fail.
 
 ## Add a test
 

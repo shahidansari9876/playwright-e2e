@@ -1,5 +1,6 @@
 import { Page } from "@playwright/test";
 import BasePage from "./BasePage";
+import logger from "../helpers/logger";
 
 export default class Homepage extends BasePage {
   constructor(page: Page) {
@@ -20,6 +21,7 @@ export default class Homepage extends BasePage {
 
   async loginCheck(username: string) {
     // await this.loginLink.click();
+    logger.info("Process to get the action: ");
     await this.userName.click();
     await this.userName.fill(username);
     await this.loginButton.click();

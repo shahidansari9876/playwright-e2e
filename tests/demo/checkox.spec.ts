@@ -49,7 +49,7 @@ test.describe("checkbox function test", () => {
     await allCheckBox.first().waitFor({ state: "visible" });
 
     for (let checkedAll of await allCheckBox.all()) {
-      await checkedAll.click({ delay: 200 });
+      await checkedAll.click({ delay: 100 });
     }
 
     await screenshotHelper.screenshotPage(page, "fullpage");
