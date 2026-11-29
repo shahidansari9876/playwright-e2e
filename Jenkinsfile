@@ -57,6 +57,9 @@ pipeline {
             archiveArtifacts artifacts: 'playwright-report/**, allure-report/**, allure-results/**',
                 allowEmptyArchive: true,
                 fingerprint: false
+            allure includeProperties: false,
+                jdk: '',
+                results: [[path: 'allure-results']]
         }
     }
 }

@@ -119,6 +119,10 @@ Chromium browser, runs `npm run test:ci`, generates the Allure report, and
 archives the Playwright, Allure, and raw result files. If the agent has root or
 passwordless `sudo`, it also installs the required Linux dependencies.
 
+Install the Jenkins **Allure Report** plugin to also show the report in the
+build page. The pipeline publishes results from `allure-results` and keeps the
+generated HTML report available as an archived artifact.
+
 ## Add a test
 
 Add Playwright spec files to `e2e/`. For example:
