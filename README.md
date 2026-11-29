@@ -110,9 +110,9 @@ The workflow uploads `playwright-report`, `allure-report`, and the raw
 Create a Pipeline job that uses the `Jenkinsfile` in the repository. Add these
 Jenkins **Secret text** credentials using the exact IDs below:
 
-- `playwright-app-url`: value of `APP_URL`
-- `playwright-username-led`: value of `USERNAME_LED`
-- `playwright-otp`: value of `OTP`
+- `APP_URL`: value of `APP_URL`
+- `USERNAME_LED`: value of `USERNAME_LED`
+- `OTP`: value of `OTP`
 
 The Jenkins agent must have Node.js/npm installed. The pipeline installs the
 Chromium browser, runs `npm run test:ci`, generates the Allure report, and

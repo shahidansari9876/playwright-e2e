@@ -36,14 +36,14 @@ pipeline {
         stage('Run Playwright tests') {
             steps {
                 withCredentials([
-                    string(credentialsId: 'playwright-app-url', variable: 'APP_URL'),
-                    string(credentialsId: 'playwright-username-led', variable: 'USERNAME_LED'),
-                    string(credentialsId: 'playwright-otp', variable: 'OTP')
+                    string(credentialsId: 'APP_URL', variable: 'APP_URL'),
+                    string(credentialsId: 'USERNAME_LED', variable: 'USERNAME_LED'),
+                    string(credentialsId: 'OTP', variable: 'OTP')
                 ]) {
                     sh '''
-                        test -n "$APP_URL" || { echo "Missing Jenkins credential: playwright-app-url" >&2; exit 1; }
-                        test -n "$USERNAME_LED" || { echo "Missing Jenkins credential: playwright-username-led" >&2; exit 1; }
-                        test -n "$OTP" || { echo "Missing Jenkins credential: playwright-otp" >&2; exit 1; }
+                        test -n "$APP_URL" || { echo "Missing Jenkins credential: APP_URL" >&2; exit 1; }
+                        test -n "$USERNAME_LED" || { echo "Missing Jenkins credential: USERNAME_LED" >&2; exit 1; }
+                        test -n "$OTP" || { echo "Missing Jenkins credential: OTP" >&2; exit 1; }
                         npm run test:ci
                     '''
                 }
