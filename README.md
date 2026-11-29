@@ -105,6 +105,19 @@ Actions**:
 The workflow uploads `playwright-report`, `allure-report`, and the raw
 `allure-results` as downloadable artifacts, even when tests fail.
 
+### Jenkins setup
+
+Create a Pipeline job that uses the `Jenkinsfile` in the repository. Add these
+Jenkins **Secret text** credentials using the exact IDs below:
+
+- `playwright-app-url`: value of `APP_URL`
+- `playwright-username-led`: value of `USERNAME_LED`
+- `playwright-otp`: value of `OTP`
+
+The Jenkins agent must have Node.js/npm installed. The pipeline installs the
+Chromium browser and its Linux dependencies, runs `npm run test:ci`, generates
+the Allure report, and archives the Playwright, Allure, and raw result files.
+
 ## Add a test
 
 Add Playwright spec files to `e2e/`. For example:

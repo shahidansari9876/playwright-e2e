@@ -1,12 +1,9 @@
 import { expect, test } from "@playwright/test";
 import AllLeadsPage from "../page-objects/AllLeadsPage";
 
-const appUrl =
-  process.env.APP_URL ??
-  process.env.APP_url ??
-  "https://testing.ledsak.ai/?masterOtp=true";
-const email = process.env.USERNAME_LED ?? "shahid.ansari@ledsak.ai";
-const otp = process.env.OTP ?? "753159";
+const appUrl = process.env.APP_URL;
+const email = process.env.USERNAME_LED;
+const otp = process.env.OTP;
 
 test.describe("All Leads search", () => {
   test("searches for Shahid and shows matching lead results", async ({
