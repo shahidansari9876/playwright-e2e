@@ -42,8 +42,9 @@ test.describe(
         await loginButon.click({ force: true });
 
         await page.locator('//input[@name="otp"]').fill("753159");
-
-        await expect(page.locator("//h1")).toContainText("Welcome");
+        const headerText = page.locator("//h1");
+        await headerText.waitFor({ state: "visible" });
+        await expect(headerText).toContainText("Welcome");
 
         //open sider expand
         await page.getByTitle("Sidebar Toggle").click();
