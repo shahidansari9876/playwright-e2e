@@ -123,6 +123,24 @@ Install the Jenkins **Allure Report** plugin to also show the report in the
 build page. The pipeline publishes results from `allure-results` and keeps the
 generated HTML report available as an archived artifact.
 
+### Run Jenkins automatically on pushes to `main`
+
+Use a Jenkins Pipeline job configured to build the `main` branch from this
+repository, and enable **GitHub hook trigger for GITScm polling**. The
+`Jenkinsfile` includes the `githubPush()` trigger.
+
+In GitHub, add a repository webhook under **Settings → Webhooks**:
+
+- Payload URL: `https://YOUR-JENKINS-URL/github-webhook/`
+- Content type: `application/json`
+- Events: **Just the push event**
+- Active: enabled
+
+In Jenkins, configure the job's Pipeline SCM URL as:
+`https://github.com/shahidansari9876/playwright-e2e.git`, set the branch to
+`*/main`, and use **Pipeline script from SCM** with script path `Jenkinsfile`.
+Every push to `main` will then check out the new commit and run the tests.
+
 ## Add a test
 
 Add Playwright spec files to `e2e/`. For example:
