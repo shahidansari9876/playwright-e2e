@@ -115,8 +115,9 @@ Jenkins **Secret text** credentials using the exact IDs below:
 - `playwright-otp`: value of `OTP`
 
 The Jenkins agent must have Node.js/npm installed. The pipeline installs the
-Chromium browser and its Linux dependencies, runs `npm run test:ci`, generates
-the Allure report, and archives the Playwright, Allure, and raw result files.
+Chromium browser, runs `npm run test:ci`, generates the Allure report, and
+archives the Playwright, Allure, and raw result files. If the agent has root or
+passwordless `sudo`, it also installs the required Linux dependencies.
 
 ## Add a test
 

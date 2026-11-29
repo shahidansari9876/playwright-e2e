@@ -20,7 +20,16 @@ pipeline {
 
         stage('Install Playwright browsers') {
             steps {
-                sh 'npx playwright install --with-deps chromium'
+                sh '''
+                    if [ "$(id -u)" -eq 0 ]; then
+                        npx playwright install --with-deps chromium
+                    elif command -v sudo >/dev/null 2>&1 && sudo -n true >/dev/null 2>&1; then
+                        npx playwright install --with-deps chromium
+                    else
+                        echo "Jenkins agent has no passwordless sudo; installing browser only."
+                        npx playwright install chromium
+                    fi
+                '''
             }
         }
 
