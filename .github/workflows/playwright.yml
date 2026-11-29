@@ -42,7 +42,21 @@ jobs:
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
 
+      - name: Validate required environment secrets
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          USERNAME_LED: ${{ secrets.USERNAME_LED }}
+          OTP: ${{ secrets.OTP }}
+        run: |
+          test -n "$APP_URL" || { echo "Missing GitHub Actions secret: APP_URL" >&2; exit 1; }
+          test -n "$USERNAME_LED" || { echo "Missing GitHub Actions secret: USERNAME_LED" >&2; exit 1; }
+          test -n "$OTP" || { echo "Missing GitHub Actions secret: OTP" >&2; exit 1; }
+
       - name: Run Playwright tests
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          USERNAME_LED: ${{ secrets.USERNAME_LED }}
+          OTP: ${{ secrets.OTP }}
         run: npm run test:ci
 
       - name: Generate Allure report
