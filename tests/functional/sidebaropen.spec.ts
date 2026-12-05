@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { fetchOtp } from "../helpers/otpHelper";
 
 test.describe(
   "sample testing",
@@ -14,13 +15,13 @@ test.describe(
         tag: "@smoke",
       },
       async ({ page }) => {
-        const email = "shahid.ansari@ledsak.ai";
+        const email = process.env.USERNAME_LED!;
 
-        await page.goto("https://testing.ledsak.ai/?masterOtp=true");
+        await page.goto(`${process.env.APP_URL}/?masterOtp=true`);
         await page.getByPlaceholder("example@gmail.com").fill(email);
         await page.getByRole("button", { name: "Login with Email" }).click();
 
-        await page.locator('//input[@name="otp"]').fill("753159");
+        await page.locator('//input[@name="otp"]').fill(await fetchOtp());
 
         await expect(page.locator("//h1")).toContainText("Welcome");
       },
@@ -30,8 +31,8 @@ test.describe(
       "test login to side expand",
       { tag: "@smoke" },
       async ({ page }, testInfo) => {
-        const email = "shahid.ansari@ledsak.ai";
-        await page.goto("https://testing.ledsak.ai/?masterOtp=true");
+        const email = process.env.USERNAME_LED!;
+        await page.goto(`${process.env.APP_URL}/?masterOtp=true`);
         await page.getByPlaceholder("example@gmail.com").fill(email);
 
         const loginButon = await page.getByRole("button", {
@@ -41,7 +42,7 @@ test.describe(
         await loginButon.hover();
         await loginButon.click({ force: true });
 
-        await page.locator('//input[@name="otp"]').fill("753159");
+        await page.locator('//input[@name="otp"]').fill(await fetchOtp());
         const headerText = page.locator("//h1");
         await headerText.waitFor({ state: "visible" });
         await expect(headerText).toContainText("Welcome");

@@ -7,7 +7,7 @@ for (const actTestData of actualdata) {
   console.log(actTestData.drpdwn);
 
   test(`parameter run ${actTestData.drpdwn}`, async ({ page }, testInfo) => {
-    await page.goto("https://www.testing.ledsak.ai/");
+    await page.goto(process.env.APP_URL!);
     const closeWindow = page.getByRole("button", { name: "Close video" });
 
     if (await closeWindow.isVisible()) {

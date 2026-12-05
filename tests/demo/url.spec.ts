@@ -10,7 +10,7 @@ import { test, expect, Locator } from "@playwright/test";
 
 test("to verify the url", async ({ page }) => {
   //launch the url
-  await page.goto("https://ledsak.ai");
+  await page.goto(process.env.APP_URL!);
 
   console.log(` >> Cookies login print -- ${process.env.loginCookies}`);
 

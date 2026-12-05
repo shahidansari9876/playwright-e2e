@@ -11,6 +11,10 @@ pipeline {
         skipDefaultCheckout(false)
     }
 
+    parameters {
+        choice(name: 'TEST_ENV', choices: ['testing', 'uat'], description: 'Target environment')
+    }
+
     environment {
         CI = 'true'
     }
@@ -40,14 +44,22 @@ pipeline {
         stage('Run Playwright tests') {
             steps {
                 withCredentials([
-                    string(credentialsId: 'APP_URL', variable: 'APP_URL'),
                     string(credentialsId: 'USERNAME_LED', variable: 'USERNAME_LED'),
-                    string(credentialsId: 'OTP', variable: 'OTP')
+                    string(credentialsId: 'OTP_EMAIL', variable: 'OTP_EMAIL'),
+                    string(credentialsId: 'MAILSLURP_API_KEY', variable: 'MAILSLURP_API_KEY'),
+                    string(credentialsId: 'MAILSLURP_INBOX_ID', variable: 'MAILSLURP_INBOX_ID')
                 ]) {
                     sh '''
-                        test -n "$APP_URL" || { echo "Missing Jenkins credential: APP_URL" >&2; exit 1; }
+                        case "$TEST_ENV" in
+                            testing) export APP_URL="https://testing.ledsak.ai" ;;
+                            uat) export APP_URL="https://ledsak.ai" ;;
+                            *) echo "Unsupported TEST_ENV: $TEST_ENV" >&2; exit 1 ;;
+                        esac
                         test -n "$USERNAME_LED" || { echo "Missing Jenkins credential: USERNAME_LED" >&2; exit 1; }
-                        test -n "$OTP" || { echo "Missing Jenkins credential: OTP" >&2; exit 1; }
+                        test -n "$OTP_EMAIL" || { echo "Missing Jenkins credential: OTP_EMAIL" >&2; exit 1; }
+                        test -n "$MAILSLURP_API_KEY" || { echo "Missing Jenkins credential: MAILSLURP_API_KEY" >&2; exit 1; }
+                        test -n "$MAILSLURP_INBOX_ID" || { echo "Missing Jenkins credential: MAILSLURP_INBOX_ID" >&2; exit 1; }
+                        export OTP_EMAIL_TIMEOUT_MS=30000
                         npm run test:ci
                     '''
                 }

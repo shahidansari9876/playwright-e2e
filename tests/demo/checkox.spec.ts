@@ -1,11 +1,12 @@
 import { test, expect } from "@playwright/test";
 import logger from "../helpers/logger";
 import screenshotHelper from "../helpers/screenshotHelper";
+import { fetchOtp } from "../helpers/otpHelper";
 
 test.describe("checkbox function test", () => {
   test.beforeEach("check function works", async ({ page }) => {
     logger.info("Message for checking the logs inside launching URL");
-    await page.goto("https://www.testing.ledsak.ai/");
+    await page.goto(process.env.APP_URL!);
     const closeWindow = page.getByRole("button", { name: "Close video" });
 
     if (await closeWindow.isVisible()) {
@@ -21,9 +22,9 @@ test.describe("checkbox function test", () => {
     await page.getByRole("textbox", { name: "example@gmail.com" }).click();
     await page
       .getByRole("textbox", { name: "example@gmail.com" })
-      .fill("demo@ledsak.ai");
+      .fill(process.env.USERNAME_LED!);
     await page.getByRole("button", { name: "Login with Email" }).click();
-    await page.getByRole("textbox").fill("753159");
+    await page.getByRole("textbox").fill(await fetchOtp());
   });
 
   test("test checkbox work", async ({ page }) => {

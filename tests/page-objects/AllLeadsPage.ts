@@ -1,5 +1,6 @@
 import { expect, Page } from "@playwright/test";
 import BasePage from "./BasePage";
+import { fetchOtp } from "../helpers/otpHelper";
 
 export default class AllLeadsPage extends BasePage {
   constructor(page: Page) {
@@ -22,7 +23,7 @@ export default class AllLeadsPage extends BasePage {
   }
 
   async open(appUrl: string) {
-    await this.page.goto(`${appUrl}/?masterOtp=true`);
+    await this.page.goto(`${appUrl}`);
   }
 
   async dismissVideoIfVisible() {
@@ -39,12 +40,10 @@ export default class AllLeadsPage extends BasePage {
     }
   }
 
-  async login(email: string, otp: string) {
+  async login(email: string) {
     await this.page.getByPlaceholder("example@gmail.com").fill(email);
-    await this.page
-      .getByRole("button", { name: "Login with Email" })
-      .click();
-    await this.page.locator('input[name="otp"]').fill(otp);
+    await this.page.getByRole("button", { name: "Login with Email" }).click();
+    await this.page.locator('input[name="otp"]').fill(await fetchOtp());
     await expect(this.welcomeHeading).toBeVisible();
   }
 

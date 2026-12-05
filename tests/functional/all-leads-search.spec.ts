@@ -3,7 +3,6 @@ import AllLeadsPage from "../page-objects/AllLeadsPage";
 
 const appUrl = process.env.APP_URL;
 const email = process.env.USERNAME_LED;
-const otp = process.env.OTP;
 
 test.describe("All Leads search", () => {
   test("searches for Shahid and shows matching lead results", async ({
@@ -14,7 +13,7 @@ test.describe("All Leads search", () => {
     await allLeadsPage.open(appUrl);
     await allLeadsPage.dismissVideoIfVisible();
     await allLeadsPage.openLoginIfVisible();
-    await allLeadsPage.login(email, otp);
+    await allLeadsPage.login(process.env.USERNAME_LED);
     await allLeadsPage.openAllLeads();
     await allLeadsPage.searchForLead("shahid");
 

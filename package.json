@@ -6,6 +6,10 @@
   "scripts": {
     "checkbox": "npx playwright test tests/demo/checkox.spec.ts --headed",
     "test": "RUNNER=LOCAL npx playwright test",
+    "test:testing": "TEST_ENV=testing RUNNER=LOCAL npx playwright test",
+    "test:uat": "TEST_ENV=uat RUNNER=LOCAL npx playwright test",
+    "test:testing:headed": "TEST_ENV=testing RUNNER=LOCAL npx playwright test --headed",
+    "test:uat:headed": "TEST_ENV=uat RUNNER=LOCAL npx playwright test --headed",
     "test:ci": "npx playwright test",
     "allure:generate": "npx allure generate allure-results --clean -o allure-report",
     "allure:open": "npx allure open allure-report",
@@ -30,6 +34,7 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
+    "mailslurp-client": "^17.6.0",
     "node": "^26.12.1"
   }
 }

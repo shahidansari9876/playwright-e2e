@@ -22,9 +22,12 @@ jobs:
 
     env:
       CI: true
-      APP_URL: ${{ secrets.APP_URL }}
+      TEST_ENV: ${{ vars.TEST_ENV || 'testing' }}
       USERNAME_LED: ${{ secrets.USERNAME_LED }}
-      OTP: ${{ secrets.OTP }}
+      OTP_EMAIL: ${{ secrets.OTP_EMAIL }}
+      MAILSLURP_API_KEY: ${{ secrets.MAILSLURP_API_KEY }}
+      MAILSLURP_INBOX_ID: ${{ secrets.MAILSLURP_INBOX_ID }}
+      OTP_EMAIL_TIMEOUT_MS: 30000
 
     steps:
       - name: Checkout repository
@@ -42,21 +45,32 @@ jobs:
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
 
+      - name: Set application URL
+        run: |
+          case "$TEST_ENV" in
+            testing) echo "APP_URL=https://testing.ledsak.ai" >> "$GITHUB_ENV" ;;
+            uat) echo "APP_URL=https://ledsak.ai" >> "$GITHUB_ENV" ;;
+            *) echo "Unsupported TEST_ENV: $TEST_ENV" >&2; exit 1 ;;
+          esac
+
       - name: Validate required environment secrets
         env:
-          APP_URL: ${{ secrets.APP_URL }}
           USERNAME_LED: ${{ secrets.USERNAME_LED }}
-          OTP: ${{ secrets.OTP }}
+          OTP_EMAIL: ${{ secrets.OTP_EMAIL }}
+          MAILSLURP_API_KEY: ${{ secrets.MAILSLURP_API_KEY }}
+          MAILSLURP_INBOX_ID: ${{ secrets.MAILSLURP_INBOX_ID }}
         run: |
-          test -n "$APP_URL" || { echo "Missing GitHub Actions secret: APP_URL" >&2; exit 1; }
           test -n "$USERNAME_LED" || { echo "Missing GitHub Actions secret: USERNAME_LED" >&2; exit 1; }
-          test -n "$OTP" || { echo "Missing GitHub Actions secret: OTP" >&2; exit 1; }
+          test -n "$OTP_EMAIL" || { echo "Missing GitHub Actions secret: OTP_EMAIL" >&2; exit 1; }
+          test -n "$MAILSLURP_API_KEY" || { echo "Missing GitHub Actions secret: MAILSLURP_API_KEY" >&2; exit 1; }
+          test -n "$MAILSLURP_INBOX_ID" || { echo "Missing GitHub Actions secret: MAILSLURP_INBOX_ID" >&2; exit 1; }
 
       - name: Run Playwright tests
         env:
-          APP_URL: ${{ secrets.APP_URL }}
           USERNAME_LED: ${{ secrets.USERNAME_LED }}
-          OTP: ${{ secrets.OTP }}
+          OTP_EMAIL: ${{ secrets.OTP_EMAIL }}
+          MAILSLURP_API_KEY: ${{ secrets.MAILSLURP_API_KEY }}
+          MAILSLURP_INBOX_ID: ${{ secrets.MAILSLURP_INBOX_ID }}
         run: npm run test:ci
 
       - name: Generate Allure report

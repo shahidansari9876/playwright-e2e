@@ -1,18 +1,36 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
+import { fetchOtp } from "../helpers/otpHelper";
+import logger from "../helpers/logger";
+
+async function dismissBlockingDialogs(page: Page) {
+  const announcement = page.getByRole("dialog", {
+    name: /New in LEDSAK: Shareable Lead Forms/i,
+  });
+
+  if (await announcement.isVisible()) {
+    await announcement
+      .getByRole("button", { name: /Got it|Close/i })
+      .first()
+      .click();
+  }
+
+  const videoDialog = page.getByRole("button", { name: "Close video" });
+  if (await videoDialog.isVisible()) {
+    await videoDialog.click();
+  }
+}
 
 test.describe("ledsak login and verify all lead link", () => {
   test("test", async ({ page }) => {
-    await page.goto("https://www.testing.ledsak.ai/");
-    const closeWindow = page.getByRole("button", { name: "Close video" });
+    logger.info(`Ready to test Login page `);
+    await page.goto(process.env.APP_URL!);
 
     const loginCookies = await page.context().cookies();
     process.env.LOGIN_COOKIES = JSON.stringify(loginCookies);
 
     console.log(`>> login cookies >> ${process.env.LOGIN_COOKIES}`);
 
-    if (await closeWindow.isVisible()) {
-      await closeWindow.click();
-    }
+    await dismissBlockingDialogs(page);
 
     const loginButton = page.getByRole("link", { name: "Login" });
 
@@ -22,9 +40,10 @@ test.describe("ledsak login and verify all lead link", () => {
     await page.getByRole("textbox", { name: "example@gmail.com" }).click();
     await page
       .getByRole("textbox", { name: "example@gmail.com" })
-      .fill("demo@ledsak.ai");
+      .fill(process.env.USERNAME_LED);
     await page.getByRole("button", { name: "Login with Email" }).click();
-    await page.getByRole("textbox").fill("753159");
+    await page.getByRole("textbox").fill(await fetchOtp());
+    logger.info(`Fetched Otp Entered`);
 
     await expect(page.getByRole("heading", { name: "Welcome " })).toBeVisible();
     await page.getByRole("button", { name: "Today" }).click();
@@ -32,12 +51,8 @@ test.describe("ledsak login and verify all lead link", () => {
 
   test("test matching with all lead to lead table", async ({ page }) => {
     await page.goto("about:blank");
-    await page.goto("https://www.testing.ledsak.ai/");
-    const closeWindow = page.getByRole("button", { name: "Close video" });
-
-    if (await closeWindow.isVisible()) {
-      await closeWindow.click();
-    }
+    await page.goto(process.env.APP_URL!);
+    await dismissBlockingDialogs(page);
 
     const loginButton = page.getByRole("link", { name: "Login" });
 
@@ -47,9 +62,9 @@ test.describe("ledsak login and verify all lead link", () => {
     await page.getByRole("textbox", { name: "example@gmail.com" }).click();
     await page
       .getByRole("textbox", { name: "example@gmail.com" })
-      .fill("demo@ledsak.ai");
+      .fill(process.env.USERNAME_LED!);
     await page.getByRole("button", { name: "Login with Email" }).click();
-    await page.getByRole("textbox").fill("753159");
+    await page.getByRole("textbox").fill(await fetchOtp());
 
     await expect(page.getByRole("heading", { name: "Welcome" })).toBeVisible();
 

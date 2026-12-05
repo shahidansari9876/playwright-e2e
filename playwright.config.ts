@@ -1,10 +1,12 @@
 import { defineConfig, devices } from "@playwright/test";
 import dotenv from "dotenv";
 import path from "path";
-// import { config } from "./config/config";
 
-dotenv.config();
+const testEnvironment = process.env.TEST_ENV ?? "testing";
+const environmentFile = path.resolve(__dirname, `.env.${testEnvironment}`);
 
+// Load the selected environment first, then use .env as a fallback for missing values.
+dotenv.config({ path: environmentFile });
 dotenv.config({ path: path.resolve(__dirname, ".env") });
 
 /**
@@ -41,8 +43,8 @@ export default defineConfig({
           Application: "LEDSAK",
           "Release Version": "2.4.0",
           "Build Number": "105",
-          Environment: "QA",
-          "Base URL": "https://testing.ledsak.ai",
+          Environment: testEnvironment.toUpperCase(),
+          "Base URL": process.env.APP_URL,
           Browser: "Chromium",
           // 'Operating System': `${os.platform()} ${os.release()}`,
           // 'Node Version': process.version,

@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 test("should be fill sing up  form ", async ({ page }) => {
-  await page.goto("https://www.testing.ledsak.ai/");
+  await page.goto(process.env.APP_URL!);
   const closeWindow = page.getByRole("button", { name: "Close video" });
 
   if (await closeWindow.isVisible()) {
