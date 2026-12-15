@@ -1,3 +1,5 @@
+import { PassThrough } from "node:stream";
+
 export default class TestData {
   static dropDown() {
     return [
@@ -8,3 +10,11 @@ export default class TestData {
     ];
   }
 }
+
+class reqData {
+  static userData() {
+    return [{ username: "shahid" }, { password: "ansari" }];
+  }
+}
+
+export { reqData };

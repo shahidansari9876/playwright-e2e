@@ -20,6 +20,33 @@ async function dismissBlockingDialogs(page: Page) {
   }
 }
 
+async function enterOtp(page: Page): Promise<void> {
+  const otp = await fetchOtp();
+  const otpInputs = page.getByRole("textbox").filter({ visible: true });
+  const inputCount = await otpInputs.count();
+
+  logger.info(`OTP received: ${otp}`);
+  logger.info(`Visible OTP textbox count: ${inputCount}`);
+
+  if (inputCount === 1) {
+    await otpInputs.first().fill(otp);
+  } else if (inputCount === otp.length) {
+    for (let index = 0; index < otp.length; index += 1) {
+      await otpInputs.nth(index).fill(otp[index]);
+    }
+  } else {
+    throw new Error(
+      `Unexpected OTP input layout: found ${inputCount} visible textboxes for a ${otp.length}-digit OTP`,
+    );
+  }
+
+  const enteredValues = await otpInputs.evaluateAll((inputs) =>
+    inputs.map((input) => (input as HTMLInputElement).value),
+  );
+  logger.info(`OTP value(s) entered in OTP box(es): ${enteredValues.join(" | ")}`);
+  expect(enteredValues.join(""), "OTP entered in the page").toBe(otp);
+}
+
 test.describe("ledsak login and verify all lead link", () => {
   test("test", async ({ page }) => {
     logger.info(`Ready to test Login page `);
@@ -42,8 +69,7 @@ test.describe("ledsak login and verify all lead link", () => {
       .getByRole("textbox", { name: "example@gmail.com" })
       .fill(process.env.USERNAME_LED);
     await page.getByRole("button", { name: "Login with Email" }).click();
-    await page.getByRole("textbox").fill(await fetchOtp());
-    logger.info(`Fetched Otp Entered`);
+    await enterOtp(page);
 
     await expect(page.getByRole("heading", { name: "Welcome " })).toBeVisible();
     await page.getByRole("button", { name: "Today" }).click();
@@ -64,7 +90,7 @@ test.describe("ledsak login and verify all lead link", () => {
       .getByRole("textbox", { name: "example@gmail.com" })
       .fill(process.env.USERNAME_LED!);
     await page.getByRole("button", { name: "Login with Email" }).click();
-    await page.getByRole("textbox").fill(await fetchOtp());
+    await enterOtp(page);
 
     await expect(page.getByRole("heading", { name: "Welcome" })).toBeVisible();
 

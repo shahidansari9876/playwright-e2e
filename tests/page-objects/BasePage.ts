@@ -7,7 +7,7 @@ export default class BasePage {
     this.page = page;
   }
 
-  async navigateTo(path: string) {
-    await this.page.goto(path);
+  async navigateTo(url: string) {
+    await this.page.goto(url);
   }
 }

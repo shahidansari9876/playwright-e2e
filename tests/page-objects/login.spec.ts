@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import Homepage from "./HomePage";
+import AllLeadsPage from "./AllLeadsPage";
 
 test("Test login spec", async ({ page }) => {
   const username = process.env.USERNAME_LED;
@@ -15,4 +16,7 @@ test("Test login spec", async ({ page }) => {
   await page.goto(appUrl);
 
   await homepage.loginCheck(username);
+
+  const leadPage = new AllLeadsPage(page);
+  leadPage.searchForLead("shahid ansari");
 });

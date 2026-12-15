@@ -2,5 +2,15 @@
   "statusCode": {
     "succes": "200",
     "autherror": "401"
+  },
+
+  "loginCre": {
+    "username": "standard_user",
+    "password": "secret_sauce"
+  },
+
+  "invalidData": {
+    "username": "standard_name",
+    "password": "pass-invalid"
   }
 }

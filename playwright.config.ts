@@ -21,7 +21,7 @@ export default defineConfig({
   testDir: "./",
   testMatch: ["tests/**/*.spec.ts", "e2e/**/*.spec.ts"],
   /* Run tests in files in parallel */
-  fullyParallel: false,
+  fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: isCI,
   /* Retry on CI only */
