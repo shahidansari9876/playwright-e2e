@@ -34,5 +34,4 @@ browser // opens a new browser with the new session,
 context // open a new page in the same browser session, 
 page // interact the action, launch, click, validate, assertion, filling in web elements 
 
-
 */
