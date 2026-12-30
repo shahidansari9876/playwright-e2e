@@ -39,7 +39,7 @@ export default class ReqresHome {
 
     await this.loginButton.click();
 
-    expect(this.headerText).toBeVisible();
+    await expect(this.headerText).toBeVisible();
   }
 }
 

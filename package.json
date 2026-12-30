@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "zephyr:upload": "node scripts/zephyr-upload.cjs",
     "checkbox": "npx playwright test tests/demo/checkox.spec.ts --headed",
     "test": "RUNNER=LOCAL npx playwright test",
     "test:testing": "TEST_ENV=testing RUNNER=LOCAL npx playwright test",

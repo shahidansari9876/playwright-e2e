@@ -34,6 +34,7 @@ export default defineConfig({
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
     ["html"],
+    ["junit", { outputFile: "zephyr-results/junit.xml" }],
     [
       "allure-playwright",
       {
@@ -59,7 +60,7 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: "on-first-retry",
-    // screenshot: "only-on-failure",
+    screenshot: "only-on-failure",
     // video: "retain-on-failure",
     ignoreHTTPSErrors: true,
   },

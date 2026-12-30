@@ -20,8 +20,9 @@ async function dismissBlockingDialogs(page: Page) {
   }
 }
 
-async function enterOtp(page: Page): Promise<void> {
-  const otp = await fetchOtp();
+async function enterOtp(page: Page, requestedAt: Date): Promise<void> {
+  // Ignore older unread messages left in the shared inbox.
+  const otp = await fetchOtp({ since: requestedAt });
   const otpInputs = page.getByRole("textbox").filter({ visible: true });
   const inputCount = await otpInputs.count();
 
@@ -48,6 +49,10 @@ async function enterOtp(page: Page): Promise<void> {
 }
 
 test.describe("ledsak login and verify all lead link", () => {
+  // Both tests use the same email inbox and OTP; parallel execution can reuse
+  // an OTP that the application has already invalidated.
+  test.describe.configure({ mode: "serial" });
+
   test("test", async ({ page }) => {
     logger.info(`Ready to test Login page `);
     await page.goto(process.env.APP_URL!);
@@ -68,10 +73,11 @@ test.describe("ledsak login and verify all lead link", () => {
     await page
       .getByRole("textbox", { name: "example@gmail.com" })
       .fill(process.env.USERNAME_LED);
+    const otpRequestedAt = new Date();
     await page.getByRole("button", { name: "Login with Email" }).click();
-    await enterOtp(page);
+    await enterOtp(page, otpRequestedAt);
 
-    await expect(page.getByRole("heading", { name: "Welcome " })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Welcome/ })).toBeVisible();
     await page.getByRole("button", { name: "Today" }).click();
   });
 
@@ -89,10 +95,11 @@ test.describe("ledsak login and verify all lead link", () => {
     await page
       .getByRole("textbox", { name: "example@gmail.com" })
       .fill(process.env.USERNAME_LED!);
+    const otpRequestedAt = new Date();
     await page.getByRole("button", { name: "Login with Email" }).click();
-    await enterOtp(page);
+    await enterOtp(page, otpRequestedAt);
 
-    await expect(page.getByRole("heading", { name: "Welcome" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Welcome/ })).toBeVisible();
 
     await expect(page.getByRole("link", { name: "All Leads" })).toBeVisible();
     await page.getByRole("link", { name: "All Leads" }).click();

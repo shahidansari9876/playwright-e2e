@@ -8,24 +8,24 @@ export default class TestLogin {
   }
 
   get usernameField() {
-    return this.page.locator("");
+    return this.page.locator('[data-test="username"]');
   }
 
   get passField() {
-    return this.page.locator("");
+    return this.page.locator('[data-test="password"]');
   }
 
   get loginBtnField() {
-    return this.page.locator("");
+    return this.page.locator('[data-test="login-button"]');
   }
 
   get headerTextField() {
-    return this.page.locator("");
+    return this.page.getByText("Swag Labs");
   }
 
   async checkHeaderText() {
     await this.headerTextField.waitFor({ state: "visible" });
-    expect(this.headerTextField).toContainText("welcome");
+    await expect(this.headerTextField).toBeVisible();
   }
 
   async LoginFunction(username: string, password: string) {

@@ -6,7 +6,8 @@ import fs from "fs";
 export default async function globalTeardown(config: FullConfig) {
   console.log(`[INFO]: Starting global teardown...`);
 
-  // Always generate the report. Only open a browser for local runs.
+  // Generate the report after a run. Opening a local server is opt-in because
+  // headless and sandboxed runners cannot bind the port used by `allure open`.
   const resultsDir = path.resolve(process.cwd(), "allure-results");
   const reportDir = path.resolve(process.cwd(), "allure-report");
 
@@ -24,7 +25,10 @@ export default async function globalTeardown(config: FullConfig) {
     );
     console.log(`[INFO]: Allure report generated successfully.`);
 
-    if (process.env.RUNNER?.trim().toUpperCase() === "LOCAL") {
+    if (
+      process.env.RUNNER?.trim().toUpperCase() === "LOCAL" &&
+      process.env.OPEN_ALLURE_REPORT === "true"
+    ) {
       console.log(`[INFO]: Opening Allure report in browser...`);
       execSync(`npx allure open ${reportDir}`, {
         stdio: "inherit",

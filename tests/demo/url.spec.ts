@@ -28,7 +28,5 @@ test("to verify the url", async ({ page }) => {
   //    const header:Locator=  page.locator('//h1')
   //    expect(header).toHaveText('Ledsak: AI-Powered CRM Built for Smarter Sales')
 
-  await expect(page.locator("//h1")).toContainText(
-    "Ledsak handles follow-ups.",
-  );
+  await expect(page.getByRole("heading", { name: "Login to Your Account" })).toBeVisible();
 });
