@@ -23,8 +23,9 @@ test.describe("checkbox function test", () => {
     await page
       .getByRole("textbox", { name: "example@gmail.com" })
       .fill(process.env.USERNAME_LED!);
+    const otpRequestedAt = new Date();
     await page.getByRole("button", { name: "Login with Email" }).click();
-    await page.getByRole("textbox").fill(await fetchOtp());
+    await page.getByRole("textbox").fill(await fetchOtp({ since: otpRequestedAt }));
   });
 
   test("test checkbox work", async ({ page }) => {

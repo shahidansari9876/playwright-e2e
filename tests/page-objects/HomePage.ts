@@ -68,7 +68,6 @@ export default class Homepage extends BasePage {
       inputs.map((input) => (input as HTMLInputElement).value).join(""),
     );
     expect(enteredOtp, "OTP entered in the page").toBe(otp);
-    logger.info(`OTP entered ${otp}`);
     await expect(this.headerText).toBeVisible();
     await this.allLead.click();
   }
@@ -94,8 +93,9 @@ test("test matching with all lead to lead table", async ({ page }) => {
     await page
       .getByRole("textbox", { name: "example@gmail.com" })
       .fill(process.env.USERNAME_LED!);
+    const otpRequestedAt = new Date();
     await page.getByRole("button", { name: "Login with Email" }).click();
-    await page.getByRole("textbox").fill(await fetchOtp());
+    await page.getByRole("textbox").fill(await fetchOtp({ since: otpRequestedAt }));
 
     await expect(page.getByRole("heading", { name: "Welcome" })).toBeVisible();
 

@@ -18,5 +18,5 @@ test("Test login spec", async ({ page }) => {
   await homepage.loginCheck(username);
 
   const leadPage = new AllLeadsPage(page);
-  leadPage.searchForLead("shahid ansari");
+  await leadPage.searchForLead("shahid ansari");
 });

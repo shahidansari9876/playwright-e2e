@@ -26,10 +26,14 @@ function stripHtml(value: string): string {
 }
 
 /** Waits for the latest unread email and returns its six-digit OTP. */
-export async function fetchOtp(options: { since?: Date } = {}): Promise<string> {
+export async function fetchOtp(options: { since: Date }): Promise<string> {
   const apiKey = process.env.MAILSLURP_API_KEY;
   const inboxId = process.env.MAILSLURP_INBOX_ID;
   const timeout = Number(process.env.OTP_EMAIL_TIMEOUT_MS ?? 30_000);
+
+  if (!Number.isSafeInteger(timeout) || timeout <= 0) {
+    throw new Error("OTP_EMAIL_TIMEOUT_MS must be a positive integer");
+  }
 
   if (!apiKey || !inboxId) {
     throw new Error(
@@ -41,11 +45,10 @@ export async function fetchOtp(options: { since?: Date } = {}): Promise<string> 
   url.searchParams.set("inboxId", inboxId);
   url.searchParams.set("timeout", String(timeout));
   url.searchParams.set("unreadOnly", "true");
-  if (options.since) {
-    url.searchParams.set("since", options.since.toISOString());
-  }
+  url.searchParams.set("since", options.since.toISOString());
 
   const response = await fetch(url, {
+    signal: AbortSignal.timeout(timeout + 10_000),
     headers: {
       Accept: "application/json",
       "x-api-key": apiKey,
@@ -54,11 +57,16 @@ export async function fetchOtp(options: { since?: Date } = {}): Promise<string> 
 
   if (!response.ok) {
     throw new Error(
-      `MailSlurp returned ${response.status}: ${await response.text()}`,
+      `MailSlurp returned HTTP ${response.status}`,
     );
   }
 
   const email = (await response.json()) as MailSlurpEmail;
+  const expectedSubject = process.env.MAILSLURP_OTP_SUBJECT;
+  if (expectedSubject && !email.subject?.includes(expectedSubject)) {
+    throw new Error("Latest MailSlurp email does not match MAILSLURP_OTP_SUBJECT");
+  }
+
   const html = Array.isArray(email.html)
     ? email.html.join("\n")
     : email.html ?? "";
@@ -81,6 +89,5 @@ export async function fetchOtp(options: { since?: Date } = {}): Promise<string> 
     );
   }
 
-  console.log(`Fetched OTP: ${otp}`);
   return otp;
 }

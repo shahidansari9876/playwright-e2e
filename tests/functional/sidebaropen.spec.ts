@@ -19,9 +19,10 @@ test.describe(
 
         await page.goto(`${process.env.APP_URL}/?masterOtp=true`);
         await page.getByPlaceholder("example@gmail.com").fill(email);
+        const otpRequestedAt = new Date();
         await page.getByRole("button", { name: "Login with Email" }).click();
 
-        await page.locator('//input[@name="otp"]').fill(await fetchOtp());
+        await page.locator('//input[@name="otp"]').fill(await fetchOtp({ since: otpRequestedAt }));
 
         await expect(page.locator("//h1")).toContainText("Welcome");
       },
@@ -40,9 +41,10 @@ test.describe(
         });
         await loginButon.isVisible();
         await loginButon.hover();
+        const otpRequestedAt = new Date();
         await loginButon.click({ force: true });
 
-        await page.locator('//input[@name="otp"]').fill(await fetchOtp());
+        await page.locator('//input[@name="otp"]').fill(await fetchOtp({ since: otpRequestedAt }));
         const headerText = page.locator("//h1");
         await headerText.waitFor({ state: "visible" });
         await expect(headerText).toContainText("Welcome");

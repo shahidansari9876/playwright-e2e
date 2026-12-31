@@ -42,8 +42,9 @@ export default class AllLeadsPage extends BasePage {
 
   async login(email: string) {
     await this.page.getByPlaceholder("example@gmail.com").fill(email);
+    const otpRequestedAt = new Date();
     await this.page.getByRole("button", { name: "Login with Email" }).click();
-    await this.page.locator('input[name="otp"]').fill(await fetchOtp());
+    await this.page.locator('input[name="otp"]').fill(await fetchOtp({ since: otpRequestedAt }));
     await expect(this.welcomeHeading).toBeVisible();
   }
 

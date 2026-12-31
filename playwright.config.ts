@@ -18,6 +18,7 @@ const isCI = Boolean(
 
 export default defineConfig({
   // globalTimeout: 60_000,
+  timeout: Math.max(60_000, (Number(process.env.OTP_EMAIL_TIMEOUT_MS) || 30_000) + 30_000),
   testDir: "./",
   testMatch: ["tests/**/*.spec.ts", "e2e/**/*.spec.ts"],
   /* Run tests in files in parallel */
